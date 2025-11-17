@@ -1,0 +1,39 @@
+{
+  "profile": {
+    "id": "dev-local",
+    "baseUrl": "https://auth.dev.blackcat",
+    "clientId": "installer",
+    "clientSecret": "install-secret",
+    "defaultScopes": ["openid", "profile", "offline_access"],
+    "telemetrySampleRate": 1
+  },
+  "security": {
+    "requireHttps": true,
+    "allowedHosts": ["auth.dev.blackcat", "auth.staging.blackcat"],
+    "minControls": ["jwt-signed", "jwe-encrypted", "integrity-metadata"],
+    "allowTestHosts": ["localhost", "127.0.0.1"]
+  },
+  "integrations": {
+    "auth": "blackcat-auth",
+    "database": "blackcat-database",
+    "observability": "blackcat-observability",
+    "orchestrator": "blackcat-orchestrator",
+    "crypto": "blackcat-crypto"
+  },
+  "checks": {
+    "requireIntegrations": ["blackcat-auth", "blackcat-database", "blackcat-observability", "blackcat-orchestrator"],
+    "requireScopes": ["openid", "profile"],
+    "requireControls": ["jwt-signed", "integrity-metadata"],
+    "expectTelemetry": true
+  },
+  "telemetry": {
+    "logFile": "var/telemetry.ndjson",
+    "metricsFile": "var/metrics.prom"
+  },
+  "mockUser": {
+    "userId": "user-123",
+    "email": "dev@blackcat",
+    "roles": ["admin"],
+    "tokenTtl": 3600
+  }
+}

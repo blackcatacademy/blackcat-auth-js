@@ -1,0 +1,12 @@
+#!/usr/bin/env node
+const cli = require('../dist/cli.js');
+
+if (!cli || typeof cli.run !== 'function') {
+  console.error('[auth-sdk] CLI build missing, run `npm run build` first.');
+  process.exit(1);
+}
+
+cli.run().catch((error) => {
+  console.error(`[auth-sdk] ${error.message || error}`);
+  process.exit(1);
+});
