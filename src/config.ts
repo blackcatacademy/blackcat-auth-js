@@ -206,9 +206,9 @@ function normalizeBaseUrl(value: string): string {
 
 function defaultIntegrations(): Record<string, string> {
   return {
-    database: '../blackcat-database/bin/dbctl.php',
+    database: '../blackcat-cli/bin/dbctl',
     orchestrator: '../blackcat-orchestrator/bin/orchestrator',
-    config: '../blackcat-config/bin/config',
+    config: '../blackcat-cli/bin/config',
   };
 }
 
